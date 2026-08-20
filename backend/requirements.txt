@@ -1,0 +1,6 @@
+Django>=5.0,<6.2
+djangorestframework>=3.15
+django-cors-headers>=4.3
+celery>=5.3
+# Optional: only needed if you run a real Celery worker instead of eager mode
+redis>=5.0

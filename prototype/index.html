@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VendorFlow — Supplier Onboarding</title>
+<!-- VendorFlow prototype (Part 1). Frontend-only, no build step. 
+ Open this file directly in a browser — nothing needs to be installed.-->
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">VF</span> VendorFlow <small>onboarding</small></div>
+    <div class="spacer"></div>
+    <div class="role-switch">
+      <label for="role">Acting as</label>
+      <select id="role" onchange="setRole(this.value)">
+        <option value="requester">Rita — Requester</option>
+        <option value="operations">Owen — Operations reviewer</option>
+        <option value="finance">Fiona — Finance reviewer</option>
+        <option value="compliance">Colin — Compliance reviewer</option>
+        <option value="approver" selected>Anya — Approver</option>
+      </select>
+    </div>
+    <div class="who"><span class="avatar" id="avatar">AA</span></div>
+  </header>
+
+  <main class="wrap" id="app"></main>
+
+  <!-- Create supplier request -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="mh">
+        <h2>New supplier request</h2>
+        <p>Start an onboarding case. Reviews and the document checklist are created automatically.</p>
+      </div>
+      <div class="mb">
+        <div class="field full"><label>Supplier legal name</label><input id="f_name" placeholder="e.g. Northwind Logistics Ltd" /><span class="err">Required</span></div>
+        <div class="field"><label>Supplier type</label>
+          <select id="f_type">
+            <option value="goods">Goods</option>
+            <option value="services" selected>Services</option>
+            <option value="software">Software / SaaS</option>
+            <option value="consulting">Consulting</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Requesting department</label><input id="f_dept" placeholder="e.g. Operations" /><span class="err">Required</span></div>
+        <div class="field"><label>Estimated annual spend (£)</label><input id="f_spend" type="number" min="0" placeholder="42000" /><span class="err">Enter a number ≥ 0</span></div>
+        <div class="field"><label>Registration number</label><input id="f_reg" placeholder="SC-449182" /></div>
+        <div class="field full"><label>Business reason</label><textarea id="f_reason" placeholder="Why is this supplier needed?"></textarea><span class="err">Required</span></div>
+        <div class="field"><label>Primary contact name</label><input id="f_contact" placeholder="Optional" /></div>
+        <div class="field"><label>Primary contact email</label><input id="f_email" placeholder="Optional" /></div>
+      </div>
+      <div class="mf">
+        <button class="btn ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn primary" onclick="submitRequest()">Create request</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
